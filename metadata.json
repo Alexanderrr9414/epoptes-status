@@ -1,0 +1,6 @@
+{
+  "uuid": "epoptes-status@local",
+  "name": "Indicador de proceso",
+  "description": "Indicador del estado de epoptes-client con opción de inicio",
+  "max-instances": "1"
+}

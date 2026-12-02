@@ -1,0 +1,27 @@
+.epoptes-status-button {
+    min-width: 60px;
+    max-width: 60px;
+    min-height: 60px;
+    max-height: 60px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-image: none;
+    box-shadow: none;
+}
+
+.epoptes-status-icon {
+    font-size: 38px;
+}
+
+.epoptes-status-button.active {
+    background-color: #2e9d50;
+}
+
+.epoptes-status-button.stopped {
+    background-color: #d33b3b;
+}
+
+.epoptes-status-button.unknown {
+    background-color: #777777;
+}
