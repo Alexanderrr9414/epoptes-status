@@ -49,24 +49,26 @@ class EpoptesStatusDesklet extends Desklet.Desklet {
         let state = "unknown";
 
         try {
-            let [spawned, stdout, stderr, exitStatus] = GLib.spawn_sync(
-                null,
+            let process = Gio.Subprocess.new(
                 ["/usr/bin/pgrep", "-x", "epoptes-client"],
-                null,
-                GLib.SpawnFlags.NONE,
-                null
+                Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE
             );
+            process.wait(null);
 
-            if (!spawned) {
-                global.logError("Indicador de proceso: no se pudo ejecutar pgrep.");
-            } else if (exitStatus === 0) {
-                state = "active";
-            } else if (exitStatus === 1) {
-                state = "stopped";
+            if (!process.get_if_exited()) {
+                global.logError("Indicador de proceso: pgrep no terminó normalmente.");
             } else {
-                global.logError(
-                    "Indicador de proceso: pgrep terminó con el código " + exitStatus + "."
-                );
+                let exitStatus = process.get_exit_status();
+                if (exitStatus === 0) {
+                    state = "active";
+                } else if (exitStatus === 1) {
+                    state = "stopped";
+                } else {
+                    global.logError(
+                        "Indicador de proceso: pgrep terminó con el código " +
+                        exitStatus + "."
+                    );
+                }
             }
         } catch (error) {
             global.logError("Indicador de proceso: " + error.message);

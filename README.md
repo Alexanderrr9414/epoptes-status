@@ -18,14 +18,17 @@ simplemente al pulsar el botón.
 
 ## Instalar
 
-Desde una terminal, copia la carpeta del proyecto al directorio de desklets:
+El desklet requiere Cinnamon. Clónalo directamente en la carpeta con el UUID que
+Cinnamon espera:
 
 ```sh
-mkdir -p ~/.local/share/cinnamon/desklets
-cp -r ~/epoptes-status@local ~/.local/share/cinnamon/desklets/
+git clone https://github.com/Alexanderrr9414/epoptes-status.git \
+  ~/.local/share/cinnamon/desklets/epoptes-status@local
 ```
 
-Si guardaste el proyecto en otra ubicación, sustituye la ruta de origen.
+Si ya descargaste el repositorio en otra carpeta, copia su contenido a
+`~/.local/share/cinnamon/desklets/epoptes-status@local`. Asegúrate de que
+`metadata.json` quede directamente dentro de esa carpeta.
 
 ## Activar y colocar
 
@@ -36,6 +39,19 @@ Si guardaste el proyecto en otra ubicación, sustituye la ruta de origen.
 
 Si Cinnamon no lo detecta, cierra y vuelve a abrir la ventana de Desklets o
 reinicia la sesión de Cinnamon.
+
+## Solución de problemas
+
+- **El botón queda gris:** el desklet no pudo determinar si `epoptes-client`
+  está activo. Comprueba que `pgrep` está instalado y que existe
+  `/usr/bin/pgrep` (en Debian y Ubuntu forma parte del paquete `procps`).
+  Ejecuta `pgrep -x epoptes-client; echo $?`: el código `0` significa que está
+  activo y `1` que está detenido. Cualquier otro resultado indica un error
+  que se registra en el log de Cinnamon.
+- **Al pulsar no se inicia:** el botón gris también intenta iniciar el cliente.
+  Si el sistema pide autorización, acepta el diálogo. Si no aparece o el
+  proceso termina, consulta el log de Cinnamon y verifica la configuración del
+  servidor Epoptes y la resolución DNS.
 
 ## Desinstalar
 
