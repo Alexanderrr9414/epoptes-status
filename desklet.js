@@ -15,7 +15,7 @@ class EpoptesStatusDesklet extends Desklet.Desklet {
         this._stopInProgress = false;
         this._button = new St.Button({
             style_class: "epoptes-status-button unknown",
-            reactive: true,
+            reactive: false,
             can_focus: false,
             track_hover: false
         });
@@ -23,8 +23,12 @@ class EpoptesStatusDesklet extends Desklet.Desklet {
             text: "👁️",
             style_class: "epoptes-status-icon"
         }));
-        this._button.connect("clicked", () => this._onClicked());
         this.setContent(this._button);
+    }
+
+    on_desklet_clicked(event) {
+        if (event.get_button() === 1)
+            this._onClicked();
     }
 
     on_desklet_added_to_desktop() {

@@ -40,6 +40,9 @@ Si ya descargaste el repositorio en otra carpeta, copia su contenido a
 Si Cinnamon no lo detecta, cierra y vuelve a abrir la ventana de Desklets o
 reinicia la sesión de Cinnamon.
 
+Para moverlo, mantén pulsado el botón izquierdo sobre el ojo y arrástralo.
+Un clic izquierdo sin arrastrar sigue iniciando o deteniendo `epoptes-client`.
+
 ## Solución de problemas
 
 - **El botón queda gris:** el desklet no pudo determinar si `epoptes-client`
